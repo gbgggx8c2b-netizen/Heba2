@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>برد أخضر 🤧</title>
+
+<style>
+  body {
+    background: linear-gradient(#c7f3c7, #e4ffe4);
+    font-family: Arial, system-ui;
+    text-align: center;
+    padding: 40px;
+    overflow: hidden;
+  }
+  .card {
+    background: #f7fff7;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  button {
+    margin-top: 20px;
+    padding: 14px 20px;
+    border-radius: 50px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    background: #55b46a;
+    color: white;
+  }
+  .emoji {
+    font-size: 70px;
+    margin-top: 15px;
+    display: none;
+    animation: pop .4s ease;
+  }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes shake { 0%, 100% { transform: translate(0); } 20% { transform: translate(6px, -3px); } 40% { transform: translate(-6px, 3px); } 60% { transform: translate(5px, -4px); } 80% { transform: translate(-5px, 4px); } }
+  .shake { animation: shake .5s ease; }
+
+  .drop {
+    position: fixed; top: -20px; font-size: 26px; animation: fall linear forwards; opacity: .95;
+  }
+  @keyframes fall { to { transform: translateY(110vh); opacity: 0; } }
+
+  .slime {
+    position: fixed; top: -120px; width: 120px; height: 140px;
+    background: radial-gradient(#7dd87a,#4fa34d); border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px; opacity: .9; animation: dropSlime 2.4s linear forwards;
+  }
+  @keyframes dropSlime { 0% { transform: translateY(-150px); } 100% { transform: translateY(120vh); opacity: 0; } }
+
+  .snow {
+    position: fixed; top: -25px; font-size: 22px; animation: fall linear forwards;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🤧 خلي بالك من نفسك</h1>
+  <p>شكلك عندِك برد… <b>اشربي ينسون</b> وبلاش هوا بارد 😅</p>
+
+  <button onclick="achoo()">اعطسي 🤧</button>
+  <div id="emoji" class="emoji">🤧🤮🥶</div>
+</div>
+
+<!-- صوت عطس من جهازك -->
+<audio id="sound" src="D:/HTML/girl-sneezes.mp3"></audio>
+
+<script>
+  function achoo() {
+    const sound = document.getElementById("sound");
+    sound.currentTime = 0;
+    sound.play().catch(()=>{});
+
+    document.getElementById("emoji").style.display = "block";
+    document.body.classList.add("shake");
+    setTimeout(() => document.body.classList.remove("shake"), 500);
+
+    for (let i = 0; i < 18; i++) {
+      const d = document.createElement("div");
+      d.className = "drop";
+      d.textContent = "🟢";
+      d.style.left = Math.random()*100+"vw";
+      d.style.animationDuration = (2+Math.random()*3)+"s";
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(), 5000);
+    }
+    for (let i = 0; i < 3; i++) {
+      const s = document.createElement("div");
+      s.className = "slime";
+      s.style.left = Math.random()*100+"vw";
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 3000);
+    }
+    for (let i = 0; i < 12; i++) {
+      const sn = document.createElement("div");
+      sn.className = "snow";
+      sn.textContent = Math.random()>0.5 ? "❄️" : "⛄️";
+      sn.style.left = Math.random()*100+"vw";
+      sn.style.animationDuration = (2+Math.random()*3)+"s";
+      document.body.appendChild(sn);
+      setTimeout(()=>sn.remove(), 5000);
+    }
+  }
+</script>
+
+</body>
+</html>
